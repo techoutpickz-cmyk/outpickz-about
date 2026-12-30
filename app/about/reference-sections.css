@@ -1,0 +1,214 @@
+/* Reference sections restored from the original Outpickz HTML project.
+   No layout changes to the other About sections. */
+@font-face {
+  font-family: 'Outpickz Reference Inter';
+  src: url('/about/fonts/Inter_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outpickz Reference Inter';
+  src: url('/about/fonts/Inter_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.op-about .offer-feature,.op-about .about-bento {
+  font-family: 'Outpickz Reference Inter',Arial,sans-serif;
+}
+
+/* What We Offer — original reference: heading and vertical menu on the left,
+   one softly blended active panel on the right. */
+.op-about .offer-feature {
+  display: grid;
+  grid-template-columns: minmax(230px,32%) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(24px,4.25vw,60px);
+}
+.op-about .offer-selector,.op-about .offer-panels { min-width: 0; }
+.op-about .offer-heading { margin: 0 0 20px; line-height: 1.25; }
+.op-about .offer-heading::before {
+  content: ''; display: block; width: 45px; height: 3px;
+  background: var(--orange); border-radius: 4px; margin-bottom: 14px;
+}
+.op-about .offer-tab-list { display: grid; gap: 5px; }
+.op-about .offer-tab {
+  display: grid; grid-template-columns: 42px minmax(0,1fr) 10px;
+  align-items: center; gap: 13px; padding: 10px 14px 10px 9px;
+  text-align: left; font-weight: 700; font-size: 14px; line-height: 1.35;
+  color: var(--ink); border: 1px solid transparent; border-radius: 12px;
+  background: #fff; width: 100%; cursor: pointer;
+  transition: background .25s,border-color .25s,color .25s;
+}
+.op-about .offer-tab-icon {
+  width: 42px; height: 42px; border-radius: 50%; background: #fff1e5;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.op-about .offer-tab-icon img {
+  display: block; width: 27px; height: 27px; object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.op-about .offer-chevron {
+  width: 7px; height: 7px; border-top: 2px solid #535050;
+  border-right: 2px solid #535050; transform: rotate(45deg);
+  justify-self: center; transition: transform .25s,border-color .25s;
+}
+.op-about .offer-tab.is-active,.op-about .offer-tab:hover {
+  background: #fff4e9; color: #be5000; border-color: #f8ded3;
+}
+.op-about .offer-tab.is-active .offer-chevron,.op-about .offer-tab:hover .offer-chevron {
+  border-color: #be5000; transform: translateX(2px) rotate(45deg);
+}
+.op-about .offer-panel {
+  display: grid; grid-template-columns: minmax(0,54%) minmax(0,46%);
+  align-items: stretch; background: linear-gradient(110deg,#fff6ed,#fff0e3);
+  border-radius: 26px; min-height: clamp(295px,26vw,365px);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.op-about .offer-panel[hidden] { display: none !important; }
+.op-about .offer-panel.is-active { animation: referenceOfferEnter .48s cubic-bezier(.2,.8,.2,1) both; }
+.op-about .offer-panel-copy {
+  align-self:center; padding:clamp(22px,3vw,43px); padding-right:10px; z-index:1; min-width:0;
+}
+.op-about .offer-panel-copy h3 { font-size:18px; margin:0 0 7px; letter-spacing:-.035em; line-height:1.18; }
+.op-about .offer-panel-copy .offer-subtitle {
+  color:#b74f00; font-size:14px; font-weight:700; margin:0 0 17px; line-height:1.35;
+}
+.op-about .offer-panel-copy .offer-description { color:#383134; font-size:14px; line-height:1.65; margin:0; }
+.op-about .offer-panel-photo {
+  margin:0; overflow:hidden; min-width:0; position:relative; align-self:stretch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 19%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 19%);
+}
+.op-about .offer-panel-photo img {
+  width:100%; height:100%; max-width:none; object-fit:cover; object-position:70% center;
+}
+@keyframes referenceOfferEnter {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Original screenshot bento: one tall card + two stacked cards, pale orange
+   gradients, bottom corner waves, softly blended shopping cart and India map. */
+.op-about .about-bento {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.035fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:18px; align-items:stretch;
+}
+.op-about .bento-card {
+  position:relative; min-width:0; overflow:hidden; border-radius:24px;
+  background:linear-gradient(140deg,#fff7ef,#fff0e2);
+  border:1px solid #fae6d5; isolation:isolate;
+}
+.op-about .bento-card::before,.op-about .bento-card::after {
+  content:''; position:absolute; pointer-events:none; z-index:-1;
+  right:-44px; bottom:-63px; width:265px; height:115px;
+  border-radius:100% 0 0 0; transform:rotate(-7deg);
+  background:linear-gradient(110deg,#ffdfbc,#ffb465); opacity:.32;
+}
+.op-about .bento-card::after {
+  right:-54px; bottom:-86px; width:245px; height:120px;
+  background:linear-gradient(110deg,#ffc586,#f4770b); opacity:.3;
+}
+.op-about .bento-feature { grid-row:1 / span 2; display:flex; flex-direction:column; }
+.op-about .bento-media { position:relative; overflow:hidden; margin:0; min-width:0; min-height:0; }
+.op-about .bento-feature-image { aspect-ratio:16/9.9; flex:0 0 auto; }
+.op-about .bento-media img {
+  display:block; width:100%; height:100%; max-width:none; object-fit:cover;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.op-about .bento-feature-image img { object-position:50% 50%; }
+.op-about .bento-card:hover .bento-media img { transform:scale(1.035); }
+.op-about .bento-copy { position:relative; z-index:1; padding:clamp(23px,2.55vw,36px); min-width:0; }
+.op-about .bento-feature .bento-copy { flex:1; padding-bottom:clamp(34px,4vw,52px); }
+.op-about .bento-title {
+  position:relative; font-size:18px; line-height:1.25; letter-spacing:-.035em;
+  margin:0 0 15px; padding-left:15px;
+}
+.op-about .bento-title::before {
+  content:''; position:absolute; left:0; top:2px; width:4px;
+  height:calc(100% - 3px); min-height:19px; background:var(--orange); border-radius:9px;
+}
+.op-about .bento-copy p { margin:0; color:#383134; font-size:14px; line-height:1.65; }
+.op-about .bento-copy p+p { margin-top:13px; }
+.op-about .bento-small { display:grid; grid-template-columns:minmax(0,56%) minmax(0,44%); align-items:stretch; }
+.op-about .bento-small .bento-copy { align-self:center; padding-right:9px; }
+.op-about .bento-side-image {
+  align-self:stretch;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 18%);
+}
+.op-about .bento-side-image img { object-position:73% center; }
+.op-about .bento-map { align-self:center; height:100%; max-height:280px; -webkit-mask-image:none; mask-image:none; }
+.op-about .bento-map img { object-fit:contain; object-position:center; mix-blend-mode:multiply; }
+.op-about .about-bento.op-visible .bento-card { animation: op-card-enter .68s cubic-bezier(.2,.7,.2,1) both; }
+.op-about .about-bento.op-visible .bento-card:nth-child(2) { animation-delay:.12s; }
+.op-about .about-bento.op-visible .bento-card:nth-child(3) { animation-delay:.24s; }
+
+@media(max-width:1100px) {
+  .op-about .about-bento { gap:14px; }
+  .op-about .bento-copy { padding:20px; }
+  .op-about .bento-small .bento-copy { padding-right:8px; }
+}
+@media(min-width:768px) and (max-width:900px) {
+  .op-about .offer-feature { grid-template-columns:minmax(175px,30%) minmax(0,1fr); gap:20px; }
+  .op-about .offer-tab { grid-template-columns:36px minmax(0,1fr) 8px; gap:9px; padding:9px 8px; }
+  .op-about .offer-tab-icon { width:36px;height:36px; }
+  .op-about .offer-tab-icon img { width:23px;height:23px; }
+  .op-about .offer-panel { grid-template-columns:minmax(0,55%) minmax(0,45%); min-height:290px; }
+  .op-about .offer-panel-copy { padding:22px 4px 22px 20px; }
+}
+@media(max-width:900px) {
+  .op-about .about-bento { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto; }
+  .op-about .bento-feature { grid-column:1/-1; grid-row:auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+  .op-about .bento-feature-image { height:100%; aspect-ratio:auto; min-height:240px; }
+  .op-about .bento-feature .bento-copy { padding:24px; }
+  .op-about .bento-small { display:flex; flex-direction:column; }
+  .op-about .bento-small .bento-copy { order:2; align-self:stretch; padding:22px 20px 30px; }
+  .op-about .bento-side-image { order:1; width:100%; aspect-ratio:16/10; -webkit-mask-image:none; mask-image:none; }
+  .op-about .bento-side-image img { object-position:center; }
+  .op-about .bento-map { height:auto; max-height:none; background:#fff5e9; }
+  .op-about .bento-map img { padding:10px; }
+}
+@media(max-width:767px) {
+  .op-about .offer-feature { grid-template-columns:1fr; gap:18px; align-items:start; }
+  .op-about .offer-heading { margin-bottom:14px; }
+  .op-about .offer-tab-list { grid-template-columns:1fr 1fr; gap:7px; }
+  .op-about .offer-tab { grid-template-columns:32px minmax(0,1fr) 7px; gap:7px; padding:8px 6px; min-height:50px; }
+  .op-about .offer-tab-icon { width:32px;height:32px; }
+  .op-about .offer-tab-icon img { width:22px;height:22px; }
+  .op-about .offer-tab:last-child { grid-column:1/-1; }
+  .op-about .offer-panel { grid-template-columns:minmax(0,53%) minmax(0,47%); min-height:260px; }
+  .op-about .offer-panel-copy { padding:23px 5px 23px 24px; }
+}
+@media(max-width:600px) {
+  .op-about .offer-panel { border-radius:19px; grid-template-columns:1fr; min-height:0; }
+  .op-about .offer-panel-copy { padding:22px 20px 13px; }
+  .op-about .offer-panel-copy .offer-subtitle { margin-bottom:12px; }
+  .op-about .offer-panel-photo { height:clamp(195px,58vw,250px); -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 15%); mask-image:linear-gradient(180deg,transparent 0%,#000 15%); }
+  .op-about .offer-panel-photo img { object-position:center; }
+  .op-about .about-bento { grid-template-columns:1fr; grid-template-rows:auto; gap:16px; }
+  .op-about .bento-feature { grid-column:auto; display:flex; }
+  .op-about .bento-feature-image { height:auto; min-height:0; aspect-ratio:16/10; }
+  .op-about .bento-card { border-radius:18px; }
+  .op-about .bento-feature .bento-copy,.op-about .bento-small .bento-copy { padding:21px 20px 28px; }
+  .op-about .bento-title { margin-bottom:12px; }
+}
+@media(max-width:360px) {
+  .op-about .offer-tab-list { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .op-about .offer-panel.is-active,.op-about .about-bento.op-visible .bento-card { animation:none!important; }
+  .op-about .bento-card:hover .bento-media img { transform:none; }
+}
+
+/* 14px for ordinary copy, navigation and small UI text — no 12px labels.
+   Preserve the agreed 32px hero and 18px section/card headings. */
+.op-about { font-size:14px; }
+.op-about p,.op-about small,.op-about .op-header nav,.op-about .op-btn,.op-about .op-outline,
+.op-about .op-categories strong,.op-about .op-founder strong,.op-about .op-journal-image span,
+.op-about .op-journal a,.op-about .op-footer,.op-about .op-footer a { font-size:14px; }
+.op-about h1 { font-size:32px; }
+.op-about h2,.op-about h3 { font-size:18px; }

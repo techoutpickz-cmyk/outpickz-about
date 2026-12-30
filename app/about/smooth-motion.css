@@ -1,0 +1,78 @@
+/* About page polish — dimensions and scroll-linked motion. */
+.op-about .op-hero {
+  min-height: clamp(350px,30vw,400px);
+  overflow: hidden;
+}
+.op-about .op-hero-copy {
+  animation: op-reference-hero-copy .85s cubic-bezier(.22,1,.36,1) both;
+}
+.op-about .op-hero > .op-photo {
+  animation: op-reference-hero-fade .95s ease both;
+}
+.op-about .op-hero > .op-photo img {
+  animation: op-reference-hero-zoom 4.5s ease-out both;
+}
+@keyframes op-reference-hero-copy {
+  from { opacity:0; transform:translateY(34px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes op-reference-hero-fade {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes op-reference-hero-zoom {
+  from { transform:scale(1.045); }
+  to { transform:scale(1); }
+}
+
+/* Set by the scroll motion hook, not a once-only entry animation.
+   With JS disabled or reduced motion, the content is visible by default. */
+.op-about.op-scroll-motion-ready .op-scroll-unit {
+  opacity: var(--op-motion-opacity,1);
+  translate: var(--op-motion-x,0px) var(--op-motion-y,0px);
+  scale: var(--op-motion-scale,1);
+}
+.op-about.op-scroll-motion-ready .op-scroll-unit:focus-within {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+}
+.op-about .op-footer .op-footer-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 7px 0;
+  transition: color .25s ease;
+}
+.op-about .op-footer-link svg {
+  flex: 0 0 16px;
+  color: var(--orange);
+  transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+.op-about .op-footer-link:hover,.op-about .op-footer-link:focus-visible {
+  color: var(--orange);
+}
+.op-about .op-footer-link:hover svg,.op-about .op-footer-link:focus-visible svg {
+  transform: translateX(3px);
+}
+@media (max-width: 900px) {
+  .op-about .op-hero { min-height: 350px; }
+}
+@media (max-width: 650px) {
+  .op-about .op-hero { min-height: 0; }
+  .op-about .op-hero > .op-photo { aspect-ratio: 1.55; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .op-about.op-scroll-motion-ready .op-scroll-unit {
+    opacity:1!important;
+    translate:none!important;
+    scale:1!important;
+  }
+  .op-about .op-hero-copy,.op-about .op-hero > .op-photo,.op-about .op-hero > .op-photo img {
+    animation:none!important;
+    transform:none!important;
+  }
+}
