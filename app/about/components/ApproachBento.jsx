@@ -5,8 +5,7 @@ export default function ApproachBento() {
     <section className="about-bento op-reveal" aria-label="Our approach, product selection and service">
       <article className="bento-card bento-feature" id="approach">
         <figure className="bento-media bento-feature-image">
-          {/* Replace public/about/approach.webp with your own screenshot whenever ready. */}
-          <Image src="/about/approach.webp" alt="Outpickz mobile shopping alongside parcels and lifestyle products" fill quality={90} sizes="(max-width: 767px) 100vw, 50vw" />
+          <Image src="/about/approach-devices.webp" alt="Customer browsing the Outpickz storefront on a laptop and mobile phone" fill quality={90} sizes="(max-width: 767px) 100vw, 50vw" />
         </figure>
         <div className="bento-copy">
           <h2 className="bento-title">Our Approach to <em>E-Commerce</em></h2>

@@ -1,32 +1,33 @@
-# Outpickz About Us — smooth scroll animation update
+# Outpickz About — hero carousel update
 
-## Run
-
-npm install
+## Run locally
+```bash
+npm ci
 npm run dev
-
+```
 Open http://localhost:3000/about.
 
-## Updated items
-- Pan-India Service: new 1200 × 800 local WebP delivery photo.
-- Hero: desktop minimum height increased from 320px to a responsive 350–400px, with a modest increase in mobile photo height. Same content and orange/white layout.
-- Motion: based on the live Outpickz Dropshipping reference, scroll-linked fade, side reveal, vertical reveal and staggered card scaling. Motion follows scroll progress in both directions, with eased interpolation using a passive scroll listener and requestAnimationFrame only while moving or settling. Hero has a 0.85s copy entrance, 0.95s fade, and gentle 4.5s image zoom. Reduced-motion preference is respected.
-- Footer: orange chevron-right icons before the three Important Links, with a small hover slide.
-- Other sections, logo, original cart and India map, previous photos, 32px hero heading, 18px section headings and 14px body and labels kept unchanged.
+## Changes
+- Three coordinated light-themed hero backgrounds in WebP (2172 × 724).
+- Photo crossfade with subtle horizontal movement, individually staggered heading, description and button animations.
+- Five-second autoplay, dots, pause/resume, touch swipe and keyboard arrow navigation when focused. Autoplay pauses when the carousel is hovered, focused, off-screen, or the document is hidden; reduced-motion preference is respected.
+- Hero height is responsive with a rounded photo banner on desktop and stacked content/photo on mobile.
+- Existing section content, images, section layout, header and scroll-motion hook retained. The content wrapper now uses full width with responsive side gutters; footer gutters also match.
+- Live outpickz.com computed font family verified as Inter, Arial, sans-serif. Reuses bundled local Inter Regular and Bold fonts. Existing 32px hero heading, 18px other headings and 14px body/labels retained.
+- The phone image is a photographic mockup based on the supplied Outpickz product-page screenshot, not an exact live embedded page.
 
-## Files
+## Key files
+- app/about/components/HeroSlider.jsx
+- app/about/hero-slider.css
 - app/about/page.jsx
-- app/about/components/ReferenceOffer.jsx
-- app/about/components/ApproachBento.jsx
-- app/about/components/useScrollMotion.js
-- app/about/about.css
 - app/about/reference-sections.css
-- app/about/smooth-motion.css
-- public/about/ (images, original icons, fonts)
+- public/about/hero-essentials.webp
+- public/about/hero-unboxing.webp
+- public/about/hero-shopping.webp
 
-To replace the first Approach photo, save your WebP screenshot to public/about/approach.webp.
-
-For an existing Next.js project, copy app/about and public/about, install lucide-react if needed, and avoid duplicate header/footer. Adjust example navigation links to your real routes.
+Source archive intentionally excludes platform-specific node_modules, build output and Git history. Reinstall dependencies using npm ci. Existing project links are unchanged; adjust them as needed when integrating into the main website.
 
 ## Validation
-All JS/JSX syntax parsed. A simulated scroll test verified start, intermediate progress, full reveal, reverse motion and cleanup. CSS, image paths, unchanged original cart/map assets, and ZIP integrity checked. The reference website was viewed live; the updated Next.js project was not built or rendered in a browser because the required project runtime/local browser executable were unavailable. The new delivery photo is AI-generated photography-style imagery.
+Next.js production build completed successfully. Existing scroll hook, motion stylesheet, and non-hero components were compared with the source archive. Browser rendering could not be completed because the execution environment lacks a working Chromium executable.
+
+Updated About order: Hero, Who We Are, Outstanding Pickz, What We Offer, Product Categories, Our Approach, Mission & Vision, Founder, Why Choose, How Shopping Works, Future, Journal, Commitment, Footer. Existing hero and scroll motion retained. Founder is text-only. New section styling is in hero-slider.css.

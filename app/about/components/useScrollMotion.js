@@ -6,21 +6,30 @@ import { useEffect } from 'react';
 // scheduled when scrolling or settling; no ticker runs when the page is idle.
 const groups = [
   { selector: '.op-story-visual', direction: 'left' },
-  { selector: '.op-story > div:last-child', direction: 'right' },
-  { selector: '.offer-selector', direction: 'left' },
-  { selector: '.offer-panels', direction: 'right' },
-  { selector: '.bento-feature', direction: 'left' },
-  { selector: '.bento-quality', direction: 'right' },
-  { selector: '.bento-india', direction: 'right', delay: 24 },
-  { selector: '.op-container > section:not(.op-story):not(.offer-feature):not(.about-bento) > h2', direction: 'up' },
-  { selector: '.op-categories > a', direction: 'up', stagger: true, scale: true },
-  { selector: '.op-founder > div', direction: 'up', stagger: true },
-  { selector: '.op-benefits > article', direction: 'up', stagger: true, scale: true },
-  { selector: '.op-journal > article', direction: 'up', stagger: true, scale: true },
-  { selector: '.op-steps > article', direction: 'up', stagger: true, scale: true },
-  { selector: '.op-future > div:first-child', direction: 'left' },
+  { selector: '.op-story > div:last-child', direction: 'right', readable: true },
+  { selector: '.offer-selector', direction: 'left', readable: true },
+  { selector: '.offer-panels', direction: 'right', readable: true },
+  { selector: '.bento-feature > .bento-media', direction: 'left' },
+  { selector: '.bento-feature > .bento-copy', direction: 'left', readable: true },
+  { selector: '.bento-quality > .bento-media', direction: 'right' },
+  { selector: '.bento-quality > .bento-copy', direction: 'right', readable: true },
+  { selector: '.bento-india > .bento-media', direction: 'right', delay: 24 },
+  { selector: '.bento-india > .bento-copy', direction: 'right', readable: true, delay: 24 },
+  { selector: '.op-container > section:not(.op-story):not(.offer-feature):not(.about-bento) > h2', direction: 'up', readable: true },
+  { selector: '.op-brand-story > .op-brand-copy, .op-brand-story > .op-logo-meanings', direction: 'up', stagger: true, readable: true },
+  { selector: '.op-brand-story > .op-brand-mark', direction: 'up' },
+  { selector: '.op-purpose > article > div:first-child', direction: 'up', stagger: true, readable: true },
+  { selector: '.op-purpose > article > .op-photo', direction: 'up', stagger: true },
+  { selector: '.op-founder-note > div:first-child', direction: 'up', readable: true },
+  { selector: '.op-founder-note > .op-photo', direction: 'up' },
+  { selector: '.op-benefits > article', direction: 'up', stagger: true, scale: true, readable: true },
+  { selector: '.op-journal > article > .op-journal-image', direction: 'up', stagger: true, scale: true },
+  { selector: '.op-journal > article > div:last-child', direction: 'up', stagger: true, readable: true },
+  { selector: '.op-how-intro', direction: 'left', readable: true },
+  { selector: '.op-how-step', direction: 'up', stagger: true, readable: true },
+  { selector: '.op-future > div:first-child', direction: 'left', readable: true },
   { selector: '.op-future > .op-photo', direction: 'right' },
-  { selector: '.op-commit', direction: 'up' },
+  { selector: '.op-commit', direction: 'up', readable: true },
 ];
 
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -56,10 +65,12 @@ export default function useScrollMotion(pageRef) {
       // Unlike a once-only IntersectionObserver reveal, this tracks the
       // entering element's progress and naturally reverses on scrolling back.
       const top = t.top - window.scrollY;
-      const start = viewport * .98;
-      const end = viewport * .48;
+      // Text becomes readable before it enters the visible reading area.
+      // Retain the original scroll range for photography and visual elements.
+      const start = viewport * (t.readable ? 1.12 : .98);
+      const end = viewport * (t.readable ? .84 : .48);
       const range = Math.max(120, start - end);
-      const stagger = mobile ? t.delay * .6 : t.delay;
+      const stagger = (mobile ? t.delay * .6 : t.delay) * (t.readable ? .35 : 1);
       // Ensure that the last section reaches its full visible state at the
       // bottom of short pages.
       if (pageBottom > 0 && window.scrollY >= pageBottom - 3 && top < viewport) return 1;
@@ -67,15 +78,17 @@ export default function useScrollMotion(pageRef) {
     }
 
     function paint(t, progress) {
-      const left = 1 - progress;
-      const horizontal = mobile ? 17 : 32;
-      const vertical = mobile ? 22 : 36;
+      const eased = t.readable ? progress * progress * (3 - 2 * progress) : progress;
+      const left = 1 - eased;
+      const horizontal = t.readable ? (mobile ? 7 : 16) : (mobile ? 17 : 32);
+      const vertical = t.readable ? (mobile ? 10 : 18) : (mobile ? 22 : 36);
       const x = t.direction === 'left' ? -horizontal * left : t.direction === 'right' ? horizontal * left : 0;
       const y = t.direction === 'up' ? vertical * left : 0;
-      t.node.style.setProperty('--op-motion-opacity', (.15 + .85 * progress).toFixed(3));
+      const floor = t.readable ? .76 : .15;
+      t.node.style.setProperty('--op-motion-opacity', (floor + (1 - floor) * eased).toFixed(3));
       t.node.style.setProperty('--op-motion-x', x.toFixed(2) + 'px');
       t.node.style.setProperty('--op-motion-y', y.toFixed(2) + 'px');
-      t.node.style.setProperty('--op-motion-scale', (t.scale ? .92 + .08 * progress : 1).toFixed(4));
+      t.node.style.setProperty('--op-motion-scale', (t.scale ? (t.readable ? .98 + .02 * eased : .92 + .08 * progress) : 1).toFixed(4));
     }
 
     function tick(now) {
@@ -135,7 +148,7 @@ export default function useScrollMotion(pageRef) {
           if (seen.has(node)) return [];
           seen.add(node);
           return [{
-            node, direction: group.direction, scale: !!group.scale,
+            node, direction: group.direction, scale: !!group.scale, readable: !!group.readable,
             delay: (group.delay || 0) + (group.stagger ? (i % 4) * 20 : 0),
             top: 0, progress: 1,
           }];
