@@ -74,7 +74,7 @@ export default function About(){
             />
           </div>
           <div>
-            <h2>Who We Are</h2>
+            <h2>About Us</h2>
             <p>
               Outpickz Pvt Ltd is a legally registered company operating in
               India and is part of the country’s expanding digital and
