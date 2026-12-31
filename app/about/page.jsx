@@ -52,7 +52,7 @@ export default function About(){
             About
           </a>
           <a href="#how">How It Works</a>
-          <a href="/contact">Contact</a>
+          <a href="mailto:info@outpickz.com">Contact</a>
         </nav>
         <a className="op-outline" href="https://outpickz.com/Products">
           Shopping <ArrowRight size={15} />
