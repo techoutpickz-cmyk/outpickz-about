@@ -73,8 +73,10 @@ export default function About(){
               alt="Carefully packed everyday essentials"
             />
           </div>
-          <div>
-            <h2>About Us</h2>
+          <div className="op-story-copy">
+            <h2>
+              About <em>Us</em>
+            </h2>
             <p>
               Outpickz Pvt Ltd is a legally registered company operating in
               India and is part of the country’s expanding digital and
@@ -92,17 +94,127 @@ export default function About(){
           </div>
         </section>
         <section className="op-brand-story op-reveal">
-          <div className="op-brand-copy"><span className="op-reference-pill">About Us <ArrowRight size={14}/></span><span className="op-brand-eyebrow">THE NAME BEHIND THE BRAND</span><h2>Our Brand,<br/><em>Our Promise</em></h2><p>Outpickz stands for Outstanding Pickz. We bring thoughtfully selected products into everyday life, with a focus on quality, convenience and genuine value.</p><a className="op-reference-pill" href="#journey-title">Learn More <ArrowRight size={14}/></a></div>
-          <div className="op-brand-mark"><Image src="/about/brand-reference-mark.webp" alt="Outpickz — Shop Smarter. Live Better." width={1402} height={1122}/></div><div className="op-logo-meanings"><div><ShoppingCart size={28}/><strong>Shopping bag</strong><span>Everyday shopping</span></div><div><Zap size={28}/><strong>Motion lines</strong><span>Speed and convenience</span></div><div><span className="op-gradient-dot"/><strong>Orange gradient</strong><span>Energy and optimism</span></div></div>
+          <div className="op-brand-copy">
+            <span className="op-reference-pill">
+              About Us <ArrowRight size={14} />
+            </span>
+            <span className="op-brand-eyebrow">THE NAME BEHIND THE BRAND</span>
+            <h2>
+              Our Brand,
+              <br />
+              <em>Our Promise</em>
+            </h2>
+            <p>
+              Outpickz stands for Outstanding Pickz. We bring thoughtfully
+              selected products into everyday life, with a focus on quality,
+              convenience and genuine value.
+            </p>
+            <a className="op-reference-pill" href="#journey-title">
+              Learn More <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="op-brand-mark">
+            <Image
+              src="/about/brand-reference-mark.webp"
+              alt="Outpickz — Shop Smarter. Live Better."
+              width={1402}
+              height={1122}
+            />
+          </div>
+          <div className="op-logo-meanings">
+            <div>
+              <ShoppingCart size={28} />
+              <strong>Shopping bag</strong>
+              <span>Everyday shopping</span>
+            </div>
+            <div>
+              <Zap size={28} />
+              <strong>Motion lines</strong>
+              <span>Speed and convenience</span>
+            </div>
+            <div>
+              <span className="op-gradient-dot" />
+              <strong>Orange gradient</strong>
+              <span>Energy and optimism</span>
+            </div>
+          </div>
         </section>
-        <section className="op-purpose op-reveal" aria-label="Our mission and vision">
-          <article><div><h2>Our Mission</h2><p>To make everyday shopping simpler and more dependable by connecting customers across India with practical, carefully chosen products that offer genuine value.</p></div><Photo name="mission" alt="Packing an Outpickz order"/></article>
-          <article><div><h2>Our Vision</h2><p>To be a trusted, customer-centric e-commerce brand in India, known for quality, convenience, and a consistently better shopping experience.</p></div><Photo name="vision" alt="E-commerce warehouse shelves"/></article>
+        <section
+          className="op-purpose op-reveal"
+          aria-label="Our mission and vision"
+        >
+          <article>
+            <div>
+              <h2>Our Mission</h2>
+              <p>
+                To make everyday shopping simpler and more dependable by
+                connecting customers across India with practical, carefully
+                chosen products that offer genuine value.
+              </p>
+            </div>
+            <Photo name="mission" alt="Packing an Outpickz order" />
+          </article>
+          <article>
+            <div>
+              <h2>Our Vision</h2>
+              <p>
+                To be a trusted, customer-centric e-commerce brand in India,
+                known for quality, convenience, and a consistently better
+                shopping experience.
+              </p>
+            </div>
+            <Photo name="vision" alt="E-commerce warehouse shelves" />
+          </article>
         </section>
-        <section className="op-journey op-reveal" aria-labelledby="journey-title">
-          <div className="op-journey-art"><Image src="/about/journey.webp" alt="Shopping cart" width={1360} height={1156}/></div>
-          <div className="op-journey-copy"><span className="op-reference-pill">Our Journey <ArrowRight size={14}/></span><h2 id="journey-title">Our <em>Journey</em></h2><p>A remarkable journey of innovation, trust and growth — all for you.</p></div>
-          <div className="op-journey-steps">{[['The Beginning','A dream to make online shopping better.',CalendarDays],['On Our Way','Building Outpickz with a clear vision.',Rocket],['With You','Growing together with our customers.',Users],['Beyond Limits','Building a bigger and brighter future.',Trophy]].map(([title,desc,Icon],index)=><article key={title}><Icon size={26}/><strong className="op-stage">{["01","02","03","04"][index]}</strong><h3>{title}</h3><p>{desc}</p></article>)}</div>
+        <section
+          className="op-journey op-reveal"
+          aria-labelledby="journey-title"
+        >
+          <div className="op-journey-art">
+            <Image
+              src="/about/journey.webp"
+              alt="Shopping cart"
+              width={1360}
+              height={1156}
+            />
+          </div>
+          <div className="op-journey-copy">
+            <span className="op-reference-pill">
+              Our Journey <ArrowRight size={14} />
+            </span>
+            <h2 id="journey-title">
+              Our <em>Journey</em>
+            </h2>
+            <p>
+              A remarkable journey of innovation, trust and growth — all for
+              you.
+            </p>
+          </div>
+          <div className="op-journey-steps">
+            {[
+              [
+                "The Beginning",
+                "A dream to make online shopping better.",
+                CalendarDays,
+              ],
+              ["On Our Way", "Building Outpickz with a clear vision.", Rocket],
+              ["With You", "Growing together with our customers.", Users],
+              [
+                "Beyond Limits",
+                "Building a bigger and brighter future.",
+                Trophy,
+              ],
+            ].map(([title, desc, Icon], index) => (
+              <article key={title}>
+                <Icon size={26} />
+                <strong className="op-stage">
+                  {["01", "02", "03", "04"][index]}
+                </strong>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
         </section>
         <ReferenceOffer />
         <ProductCategories />
@@ -121,7 +233,10 @@ export default function About(){
               approach.
             </p>
           </div>
-          <Photo name="founder-laptop" alt="Sunlit workspace with the Outpickz logo on a laptop screen"/>
+          <Photo
+            name="founder-laptop"
+            alt="Sunlit workspace with the Outpickz logo on a laptop screen"
+          />
         </section>
         <section className="op-reveal">
           <h2 className="op-center">
@@ -139,27 +254,52 @@ export default function About(){
             ))}
           </div>
         </section>
-        <section id="how" className="op-how op-reveal" aria-labelledby="op-how-title">
+        <section
+          id="how"
+          className="op-how op-reveal"
+          aria-labelledby="op-how-title"
+        >
           <div className="op-how-intro">
-            <h2 id="op-how-title">How Shopping with <em>Outpickz Works</em></h2>
-            <p>From finding your favourites to receiving them at your doorstep, we keep every step simple.</p>
+            <h2 id="op-how-title">
+              How Shopping with <em>Outpickz Works</em>
+            </h2>
+            <p>
+              From finding your favourites to receiving them at your doorstep,
+              we keep every step simple.
+            </p>
             <a className="op-btn" href="https://outpickz.com/Products">
               Start Shopping <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
           <ol className="op-how-flow">
             {[
-              ["Browse products", "Discover useful products and choose what fits your everyday needs.", Search],
-              ["Place your order", "Add your favourites to your cart and complete your checkout.", ShoppingCart],
-              ["Receive your order", "Your products are packed and delivered to your doorstep.", Package],
+              [
+                "Browse products",
+                "Discover useful products and choose what fits your everyday needs.",
+                Search,
+              ],
+              [
+                "Place your order",
+                "Add your favourites to your cart and complete your checkout.",
+                ShoppingCart,
+              ],
+              [
+                "Receive your order",
+                "Your products are packed and delivered to your doorstep.",
+                Package,
+              ],
             ].map(([title, desc, Icon], i) => (
               <li className="op-how-step" key={title}>
-                <div className="op-how-symbol"><Icon size={24} strokeWidth={1.8} aria-hidden="true" /></div>
+                <div className="op-how-symbol">
+                  <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
+                </div>
                 <div className="op-how-step-copy">
                   <h3>{title}</h3>
                   <p>{desc}</p>
                 </div>
-                <span className="op-how-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>
+                <span className="op-how-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </li>
             ))}
           </ol>
@@ -174,7 +314,10 @@ export default function About(){
               customer-centric e-commerce brand in India, with a focus on
               technology, trust, and long-term value for our customers.
             </p>
-            <a className="op-btn op-future-action" href="https://outpickz.com/Products">
+            <a
+              className="op-btn op-future-action"
+              href="https://outpickz.com/Products"
+            >
               Explore More <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
@@ -208,7 +351,7 @@ export default function About(){
               quality products, reliable service, and a customer-first approach.
             </p>
           </div>
-          <a className="op-btn" href="/contact">
+          <a className="op-btn" href="mailto:info@outpickz.com">
             Connect With Outpickz <ArrowRight size={16} />
           </a>
         </section>

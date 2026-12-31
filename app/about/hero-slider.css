@@ -360,3 +360,19 @@
 @media(prefers-reduced-motion:reduce) {
   .op-about .op-slider-content * {animation:none!important;}
 }
+
+/* Match the reference site's relaxed text-entry timing while keeping the
+   existing image crossfade, controls and three slide designs. */
+.op-about .op-slider-line > span,
+.op-about .op-slider-line > em,
+.op-about .op-slider-copy p {
+  animation-duration:.85s;
+  animation-timing-function:cubic-bezier(.22,1,.36,1);
+}
+@keyframes op-slide-readable-text {
+  from {opacity:.3;transform:translate3d(0,24px,0);}
+  to {opacity:1;transform:translate3d(0,0,0);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .op-about .op-slider-content * {animation:none!important;}
+}

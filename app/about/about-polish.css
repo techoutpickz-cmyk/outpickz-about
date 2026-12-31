@@ -255,3 +255,44 @@
   }
   .op-about .op-future > .op-photo img {object-position:center 55%;}
 }
+
+/* Design 01 — the original overlapping photo pair stays unchanged.
+   The copy sits in a warm editorial card with a restrained orange accent. */
+.op-about .op-story > .op-story-copy {
+  background:#fff5e8;
+  border:0;
+  border-left:4px solid var(--orange);
+  border-radius:20px;
+  padding:clamp(24px,3vw,42px);
+  box-shadow:none;
+  min-width:0;
+}
+.op-about .op-story > .op-story-copy::before {content:none;}
+.op-about .op-story-copy h2 {
+  font-size:32px;
+  line-height:1.15;
+  letter-spacing:-.7px;
+  margin:0 0 22px;
+}
+.op-about .op-story-copy h2::after {
+  content:"";
+  display:block;
+  width:44px;
+  height:3px;
+  background:var(--orange);
+  border-radius:2px;
+  margin-top:13px;
+}
+.op-about .op-story-copy p {
+  color:#4d4640;
+  font-size:14px;
+  line-height:1.75;
+  margin:0 0 12px;
+}
+.op-about .op-story-copy p:last-child {margin-bottom:0;}
+.op-about .op-brand-mark {background:transparent;}
+.op-about .op-brand-mark img {background:transparent;mix-blend-mode:normal;}
+@media(max-width:650px) {
+  .op-about .op-story {grid-template-columns:minmax(0,1fr);gap:18px;}
+  .op-about .op-story > .op-story-copy {padding:22px 19px;border-radius:16px;}
+}
