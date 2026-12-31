@@ -109,9 +109,7 @@ export default function About(){
               selected products into everyday life, with a focus on quality,
               convenience and genuine value.
             </p>
-            <a className="op-reference-pill" href="#journey-title">
-              Learn More <ArrowRight size={14} />
-            </a>
+          
           </div>
           <div className="op-brand-mark">
             <Image
