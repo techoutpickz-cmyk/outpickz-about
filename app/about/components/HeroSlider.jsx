@@ -155,11 +155,7 @@ export default function HeroSlider() {
               aria-pressed={index === active} onClick={() => setActive(index)} />
           ))}
         </div>
-        {!reduced && <button type="button" className="op-slider-pause"
-          aria-label={paused ? 'Resume automatic slideshow' : 'Pause automatic slideshow'}
-          onClick={() => setPaused(value => !value)}>
-          {paused ? <Play size={13} /> : <Pause size={13} />}
-        </button>}
+        
       </div>
     </section>
   );
