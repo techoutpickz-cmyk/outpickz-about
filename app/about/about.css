@@ -99,107 +99,21 @@
   .op-reveal.op-pending,.op-reveal.op-pending.op-visible { opacity: 1; transform: none; }
   .op-about *, .op-about *::before, .op-about *::after { animation: none !important; transition: none !important; }
 }
-/* =====================================
-   ABOUT US - OVERLAPPING IMAGE DESIGN
-===================================== */
+/* About Us - Orange Border Correction */
 
-.op-about .op-story .op-story-visual {
-  position: relative !important;
-  display: block !important;
-  width: 100%;
-  height: clamp(280px, 29vw, 440px) !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin: 0;
-  isolation: isolate;
-}
-
-/* Remove old decorative outlines */
-
+/* Remove misplaced decorative outline */
 .op-about .op-story .op-story-visual::before,
 .op-about .op-story .op-story-visual::after {
-  display: none;
+  display: none !important;
 }
 
-/* Common image style */
-
-.op-about .op-story .op-story-back,
-.op-about .op-story .op-story-front {
-  position: absolute !important;
-  inset: auto !important;
-  box-sizing: border-box;
-  margin: 0 !important;
-  padding: 0;
-  border: 4px solid #f58220 !important;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #ffffff;
-  transform: none !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
-}
-
-/* First large image */
-
+/* Align orange border with the large image */
 .op-about .op-story .op-story-back {
-  top: 2% !important;
-  left: 2% !important;
-  width: 76% !important;
-  height: 82% !important;
-  z-index: 1;
+  outline: 2px solid #f58220;
+  outline-offset: 0;
 }
 
-/* Second overlapping image */
-
+/* Preserve the smaller image's white border */
 .op-about .op-story .op-story-front {
-  right: 2% !important;
-  bottom: 2% !important;
-  width: 49% !important;
-  height: 67% !important;
-  z-index: 2;
-}
-
-/* Image alignment */
-
-.op-about .op-story .op-story-visual .op-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border: none;
-  border-radius: 0;
-  transition: transform 0.5s ease;
-}
-
-/* Smooth hover animation */
-
-@media (hover: hover) {
-  .op-about .op-story .op-photo:hover img {
-    transform: scale(1.04);
-  }
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 767px) {
-
-  .op-about .op-story .op-story-visual {
-    height: clamp(220px, 65vw, 340px) !important;
-  }
-
-  .op-about .op-story .op-story-back,
-  .op-about .op-story .op-story-front {
-    border-width: 3px !important;
-    border-radius: 14px;
-  }
-
-  .op-about .op-story .op-story-back {
-    width: 76% !important;
-    height: 80% !important;
-  }
-
-  .op-about .op-story .op-story-front {
-    width: 51% !important;
-    height: 65% !important;
-  }
+  border: 6px solid #ffffff;
 }
