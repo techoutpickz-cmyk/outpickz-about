@@ -5,11 +5,11 @@ import { useEffect } from "react";
 const groups = [
   // About Us
   {
-    selector: ".op-story-visual .op-photo img, .op-story .op-photo img",
+    selector: ".op-story .op-story-back, .op-story .op-story-front",
     image: true,
-    scale: 1.1,
-    duration: 1100,
-    stagger: 120,
+    scale: 1.035,
+    duration: 1000,
+    stagger: 100,
   },
   {
     selector:
@@ -208,7 +208,7 @@ export default function useScrollMotion(pageRef) {
     let enterObserver;
     let resetObserver;
 
-    // Cancel animation without affecting existing styles
+    // Cancel animation without affecting original styles
     function cancel(item) {
       if (!item.animation) return;
 
@@ -219,11 +219,12 @@ export default function useScrollMotion(pageRef) {
       animation.cancel();
     }
 
-    // Prepare smooth reveal animation
+    // Prepare faster and smoother animation
     function prepare(item) {
       cancel(item);
 
       const { node, group, index } = item;
+
       const mobile = window.innerWidth <= 767;
 
       const x = group.image || mobile ? 0 : group.x || 0;
@@ -239,7 +240,7 @@ export default function useScrollMotion(pageRef) {
       const animation = node.animate(
         [
           {
-            opacity: group.image ? 0.22 : 0.1,
+            opacity: group.image ? 0.35 : 0.25,
             translate: `${x}px ${y}px`,
             scale: String(scale),
           },
@@ -250,11 +251,13 @@ export default function useScrollMotion(pageRef) {
           },
         ],
         {
-          duration: group.duration || 900,
+          // Faster animation duration
+          duration: Math.round((group.duration || 900) * 0.6),
 
+          // Reduced stagger delay
           delay:
-            (group.delay || 0) +
-            Math.min((index % 5) * (group.stagger || 0), 360),
+            Math.round((group.delay || 0) * 0.4) +
+            Math.min(Math.round((index % 5) * (group.stagger || 0) * 0.4), 120),
 
           easing: "cubic-bezier(.22, 1, .36, 1)",
           fill: "both",
@@ -274,7 +277,7 @@ export default function useScrollMotion(pageRef) {
       };
     }
 
-    // Cleanup
+    // Cleanup animations
     function stop() {
       enterObserver?.disconnect();
       resetObserver?.disconnect();
@@ -294,7 +297,7 @@ export default function useScrollMotion(pageRef) {
         return;
       }
 
-      // Trigger animation when elements enter the viewport
+      // Start animation earlier while scrolling
       enterObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -304,22 +307,23 @@ export default function useScrollMotion(pageRef) {
               !item ||
               item.started ||
               !entry.isIntersecting ||
-              entry.intersectionRatio < 0.08
+              entry.intersectionRatio < 0.03
             ) {
               continue;
             }
 
             item.started = true;
+
             item.animation?.play();
           }
         },
         {
-          rootMargin: "0px 0px -18% 0px",
-          threshold: [0, 0.08],
+          rootMargin: "0px 0px -8% 0px",
+          threshold: [0, 0.03],
         },
       );
 
-      // Replay animations when scrolling back
+      // Replay animation on scroll up and down
       resetObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -339,7 +343,7 @@ export default function useScrollMotion(pageRef) {
       // Register all section animations
       for (const group of groups) {
         page.querySelectorAll(group.selector).forEach((node, index) => {
-          // Prevent overlapping animations
+          // Avoid duplicate and nested animations
           if (
             items.has(node) ||
             [...items.keys()].some((parent) => parent.contains(node))
@@ -363,7 +367,7 @@ export default function useScrollMotion(pageRef) {
 
           const rect = node.getBoundingClientRect();
 
-          // Keep visible content visible after refresh
+          // Keep visible content displayed after refresh
           const visibleOnRefresh =
             window.scrollY > 1 &&
             rect.bottom > 0 &&
@@ -383,8 +387,7 @@ export default function useScrollMotion(pageRef) {
         });
       }
 
-      // Retain the existing CSS activation class.
-      // No changes to white gradient or existing layout.
+      // Preserve existing white gradient CSS
       page.classList.add("op-scroll-motion-ready");
     }
 
